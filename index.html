@@ -1,1 +1,685 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Флеш-карточки: Стереометрия 10-11 класс</title>
+<style>
+  body {
+    background-color: #121212;
+    padding: 40px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
 
+  .main-title {
+    text-align: center;
+    color: #ffcc00;
+    font-size: 2.5em;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-top: 10px;
+    margin-bottom: 50px;
+    text-shadow: 0 0 20px rgba(255, 102, 0, 0.6);
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .card-container {
+    perspective: 1000px;
+    height: 380px; 
+    cursor: pointer;
+  }
+
+  .flashcard {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  .card-container.flipped .flashcard {
+    transform: rotateY(180deg);
+  }
+
+  .front, .back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    background-color: #1e1e1e;
+    border: 2px solid #ff9900;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(255, 102, 0, 0.4);
+    color: #ffffff;
+    padding: 25px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .back {
+    transform: rotateY(180deg);
+  }
+
+  .card-header {
+    font-size: 1.05em;
+    font-weight: bold;
+    color: #ffcc00;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.3;
+  }
+
+  .svg-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+  }
+
+  .question-text {
+    font-size: 1.1em;
+    color: #cccccc;
+    margin-bottom: 10px;
+  }
+
+  .formula {
+    font-size: 1.6em;
+    color: #ff6600;
+    margin: 20px 0;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .math-var {
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-weight: normal;
+  }
+
+  .sqrt {
+    white-space: nowrap;
+  }
+  .sqrt-sign {
+    font-family: Arial, sans-serif;
+    font-size: 1.1em;
+    margin-right: -0.05em; 
+  }
+  .sqrt-content {
+    text-decoration: overline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: #ff6600;
+    text-decoration-skip-ink: none; 
+  }
+
+  sub, sup {
+    font-size: 0.6em !important;
+    position: relative;
+    line-height: 0;
+  }
+  sub { bottom: -0.4em; }
+  sup { top: -0.6em; }
+
+  .fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    font-size: 0.8em;
+    margin: 0 4px;
+  }
+
+  .numerator {
+    border-bottom: 2px solid #ff6600;
+    padding: 0 5px;
+  }
+
+  .denominator {
+    padding: 0 5px;
+  }
+
+  .description {
+    font-size: 0.85em;
+    line-height: 1.4;
+    color: #cccccc;
+    margin-bottom: 10px;
+  }
+
+  .card-footer {
+    font-size: 0.7em;
+    color: #888888;
+    border-top: 1px solid #444;
+    padding-top: 10px;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<h1 class="main-title">Объемы и площади тел</h1>
+
+<div class="card-grid">
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">ПРЯМОУГОЛЬНЫЙ<br>ПАРАЛЛЕЛЕПИПЕД</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <rect x="45" y="25" width="40" height="40" stroke="#555" fill="none" stroke-dasharray="3"/>
+            <line x1="30" y1="80" x2="45" y2="65" stroke="#555" stroke-dasharray="3"/>
+            <line x1="30" y1="40" x2="45" y2="25" stroke="#555" stroke-width="2"/>
+            <line x1="70" y1="40" x2="85" y2="25" stroke="#555" stroke-width="2"/>
+            <rect x="30" y="40" width="40" height="40" stroke="#555" fill="none" stroke-width="2"/>
+            <line x1="30" y1="80" x2="70" y2="80" stroke="#ff9900" stroke-width="3"/>
+            <line x1="70" y1="80" x2="85" y2="65" stroke="#ff9900" stroke-width="3"/>
+            <line x1="70" y1="80" x2="70" y2="40" stroke="#ff9900" stroke-width="3"/>
+            <text x="50" y="95" fill="#ffcc00" font-size="16" class="math-var">a</text>
+            <text x="82" y="82" fill="#ffcc00" font-size="16" class="math-var">b</text>
+            <text x="75" y="60" fill="#ffcc00" font-size="16" class="math-var">c</text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти объем?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">ПРЯМОУГОЛЬНЫЙ<br>ПАРАЛЛЕЛЕПИПЕД</div>
+        <div class="card-body">
+          <div class="formula">
+            V = <span class="math-var">a</span> &middot; <span class="math-var">b</span> &middot; <span class="math-var">c</span>
+          </div>
+          <p class="description">Объем равен произведению трех его измерений (длины, ширины и высоты).</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">ПРЯМОУГОЛЬНЫЙ<br>ПАРАЛЛЕЛЕПИПЕД</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <rect x="45" y="25" width="40" height="40" stroke="#555" fill="none" stroke-dasharray="3"/>
+            <line x1="30" y1="80" x2="45" y2="65" stroke="#555" stroke-dasharray="3"/>
+            <line x1="30" y1="40" x2="45" y2="25" stroke="#555" stroke-width="2"/>
+            <line x1="70" y1="40" x2="85" y2="25" stroke="#555" stroke-width="2"/>
+            <line x1="70" y1="80" x2="85" y2="65" stroke="#555" stroke-width="2"/>
+            <rect x="30" y="40" width="40" height="40" stroke="#555" fill="none" stroke-width="2"/>
+            <line x1="30" y1="80" x2="85" y2="25" stroke="#ff9900" stroke-width="3" stroke-dasharray="4"/>
+            <text x="50" y="45" fill="#ffcc00" font-size="16" class="math-var">d</text>
+          </svg>
+        </div>
+        <div class="question-text">Чему равен квадрат диагонали?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">ПРЯМОУГОЛЬНЫЙ<br>ПАРАЛЛЕЛЕПИПЕД</div>
+        <div class="card-body">
+          <div class="formula" style="font-size: 1.4em;">
+            <span class="math-var">d</span><sup>2</sup> = <span class="math-var">a</span><sup>2</sup> + <span class="math-var">b</span><sup>2</sup> + <span class="math-var">c</span><sup>2</sup>
+          </div>
+          <p class="description">Квадрат диагонали равен сумме квадратов трех его измерений.</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">КУБ</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <rect x="45" y="25" width="40" height="40" stroke="#555" fill="none" stroke-dasharray="3"/>
+            <line x1="30" y1="80" x2="45" y2="65" stroke="#555" stroke-dasharray="3"/>
+            <line x1="30" y1="40" x2="45" y2="25" stroke="#555" stroke-width="2"/>
+            <line x1="70" y1="40" x2="85" y2="25" stroke="#555" stroke-width="2"/>
+            <line x1="70" y1="80" x2="85" y2="65" stroke="#555" stroke-width="2"/>
+            <rect x="30" y="40" width="40" height="40" stroke="#555" fill="none" stroke-width="2"/>
+            <line x1="30" y1="80" x2="70" y2="80" stroke="#ff9900" stroke-width="3"/>
+            <text x="50" y="95" fill="#ffcc00" font-size="16" class="math-var">a</text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти объем?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">КУБ</div>
+        <div class="card-body">
+          <div class="formula">
+            V = <span class="math-var">a</span><sup>3</sup>
+          </div>
+          <p class="description">Объем куба равен кубу длины его ребра.</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">КУБ</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <rect x="45" y="25" width="40" height="40" stroke="#555" fill="none" stroke-dasharray="3"/>
+            <line x1="30" y1="80" x2="45" y2="65" stroke="#555" stroke-dasharray="3"/>
+            <line x1="30" y1="40" x2="45" y2="25" stroke="#555" stroke-width="2"/>
+            <line x1="70" y1="40" x2="85" y2="25" stroke="#555" stroke-width="2"/>
+            <line x1="70" y1="80" x2="85" y2="65" stroke="#555" stroke-width="2"/>
+            <rect x="30" y="40" width="40" height="40" stroke="#ff9900" fill="rgba(255,102,0,0.1)" stroke-width="2"/>
+            <text x="50" y="65" fill="#ffcc00" font-size="16" class="math-var">a</text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти площадь<br>полной поверхности?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">КУБ</div>
+        <div class="card-body">
+          <div class="formula">
+            S = 6<span class="math-var">a</span><sup>2</sup>
+          </div>
+          <p class="description">Площадь полной поверхности равна шести площадям его граней (квадратов).</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">ПРЯМАЯ ПРИЗМА</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <polygon points="30,70 70,70 85,55" stroke="#555" fill="rgba(255,102,0,0.2)" stroke-width="2"/>
+            <line x1="30" y1="70" x2="45" y2="55" stroke="#555" stroke-dasharray="3"/>
+            <line x1="85" y1="55" x2="45" y2="55" stroke="#555" stroke-dasharray="3"/>
+            <polygon points="30,30 70,30 85,15" stroke="#555" fill="none" stroke-width="2"/>
+            <line x1="30" y1="30" x2="45" y2="15" stroke="#555" stroke-width="2"/>
+            <line x1="85" y1="15" x2="45" y2="15" stroke="#555" stroke-width="2"/>
+            
+            <line x1="30" y1="70" x2="30" y2="30" stroke="#ff9900" stroke-width="3"/>
+            <line x1="70" y1="70" x2="70" y2="30" stroke="#555" stroke-width="2"/>
+            <line x1="85" y1="55" x2="85" y2="15" stroke="#555" stroke-width="2"/>
+            <line x1="45" y1="55" x2="45" y2="15" stroke="#555" stroke-dasharray="3"/>
+            <text x="45" y="88" fill="#ffcc00" font-size="16" class="math-var">S<tspan font-family="Arial, sans-serif" font-style="normal" font-size="0.6em" dy="5">осн</tspan></text>
+            <text x="20" y="55" fill="#ffcc00" font-size="16" class="math-var">h</text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти объем?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">ПРЯМАЯ ПРИЗМА</div>
+        <div class="card-body">
+          <div class="formula">
+            V = <span class="math-var">S<sub>осн</sub></span> &middot; <span class="math-var">h</span>
+          </div>
+          <p class="description">Произведение площади основания на высоту (боковое ребро).</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">ПРЯМАЯ ПРИЗМА</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <polygon points="30,70 70,70 85,55" stroke="#ff9900" fill="none" stroke-width="3"/>
+            <line x1="30" y1="70" x2="45" y2="55" stroke="#ff9900" stroke-width="3" stroke-dasharray="4"/>
+            <line x1="85" y1="55" x2="45" y2="55" stroke="#ff9900" stroke-width="3" stroke-dasharray="4"/>
+            <polygon points="30,30 70,30 85,15" stroke="#555" fill="none" stroke-width="2"/>
+            <line x1="30" y1="30" x2="45" y2="15" stroke="#555" stroke-width="2"/>
+            <line x1="85" y1="15" x2="45" y2="15" stroke="#555" stroke-width="2"/>
+            
+            <line x1="30" y1="70" x2="30" y2="30" stroke="#ff9900" stroke-width="3"/>
+            <line x1="70" y1="70" x2="70" y2="30" stroke="#555" stroke-width="2"/>
+            <line x1="85" y1="55" x2="85" y2="15" stroke="#555" stroke-width="2"/>
+            <line x1="45" y1="55" x2="45" y2="15" stroke="#555" stroke-dasharray="3"/>
+            <text x="45" y="88" fill="#ffcc00" font-size="16" class="math-var">P<tspan font-family="Arial, sans-serif" font-style="normal" font-size="0.6em" dy="5">осн</tspan></text>
+            <text x="20" y="55" fill="#ffcc00" font-size="16" class="math-var">h</text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти площадь<br>боковой поверхности?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">ПРЯМАЯ ПРИЗМА</div>
+        <div class="card-body">
+          <div class="formula">
+            S<sub>бок</sub> = <span class="math-var">P<sub>осн</sub></span> &middot; <span class="math-var">h</span>
+          </div>
+          <p class="description">Произведение периметра основания на высоту (длину бокового ребра).</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">ПИРАМИДА</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <polygon points="20,80 60,80 80,60 40,60" stroke="#555" fill="rgba(255,102,0,0.2)"/>
+            <line x1="20" y1="80" x2="40" y2="60" stroke="#555" stroke-dasharray="3"/>
+            <line x1="80" y1="60" x2="40" y2="60" stroke="#555" stroke-dasharray="3"/>
+            <line x1="20" y1="80" x2="50" y2="15" stroke="#555" stroke-width="2"/>
+            <line x1="60" y1="80" x2="50" y2="15" stroke="#555" stroke-width="2"/>
+            <line x1="80" y1="60" x2="50" y2="15" stroke="#555" stroke-width="2"/>
+            <line x1="40" y1="60" x2="50" y2="15" stroke="#555" stroke-dasharray="3"/>
+            <line x1="50" y1="15" x2="50" y2="70" stroke="#ff9900" stroke-width="3" stroke-dasharray="4"/>
+            <text x="55" y="45" fill="#ffcc00" font-size="16" class="math-var">h</text>
+            <text x="60" y="85" fill="#ffcc00" font-size="16" class="math-var">S<tspan font-family="Arial, sans-serif" font-style="normal" font-size="0.6em" dy="5">осн</tspan></text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти объем?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">ПИРАМИДА</div>
+        <div class="card-body">
+          <div class="formula">
+            V = <div class="fraction"><span class="numerator">1</span><span class="denominator">3</span></div> &middot; <span class="math-var">S<sub>осн</sub></span> &middot; <span class="math-var">h</span>
+          </div>
+          <p class="description">Треть произведения площади основания пирамиды на её высоту.</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">ПРАВИЛЬНАЯ<br>ПИРАМИДА</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <polygon points="20,80 60,80 80,60 40,60" stroke="#ff9900" fill="none" stroke-width="3"/>
+            <line x1="20" y1="80" x2="40" y2="60" stroke="#ff9900" stroke-dasharray="4" stroke-width="3"/>
+            <line x1="80" y1="60" x2="40" y2="60" stroke="#ff9900" stroke-dasharray="4" stroke-width="3"/>
+            <line x1="20" y1="80" x2="50" y2="15" stroke="#555" stroke-width="2"/>
+            <line x1="60" y1="80" x2="50" y2="15" stroke="#555" stroke-width="2"/>
+            <line x1="80" y1="60" x2="50" y2="15" stroke="#555" stroke-width="2"/>
+            <line x1="40" y1="60" x2="50" y2="15" stroke="#555" stroke-dasharray="3"/>
+            <line x1="50" y1="15" x2="40" y2="80" stroke="#ff9900" stroke-width="3"/>
+            <text x="35" y="55" fill="#ffcc00" font-size="16" class="math-var">l</text>
+            <text x="65" y="85" fill="#ffcc00" font-size="16" class="math-var">P<tspan font-family="Arial, sans-serif" font-style="normal" font-size="0.6em" dy="5">осн</tspan></text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти площадь<br>боковой поверхности?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">ПРАВИЛЬНАЯ<br>ПИРАМИДА</div>
+        <div class="card-body">
+          <div class="formula">
+            S<sub>бок</sub> = <div class="fraction"><span class="numerator">1</span><span class="denominator">2</span></div> &middot; <span class="math-var">P<sub>осн</sub></span> &middot; <span class="math-var">l</span>
+          </div>
+          <p class="description">Половина произведения периметра основания на апофему (<span class="math-var">l</span>).</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">ЦИЛИНДР</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <ellipse cx="50" cy="25" rx="30" ry="10" stroke="#555" fill="none" stroke-width="2"/>
+            <path d="M 20 75 A 30 10 0 0 0 80 75" stroke="#555" fill="rgba(255,102,0,0.2)" stroke-width="2"/>
+            <path d="M 20 75 A 30 10 0 0 1 80 75" stroke="#555" fill="rgba(255,102,0,0.2)" stroke-dasharray="3"/>
+            <line x1="20" y1="25" x2="20" y2="75" stroke="#555" stroke-width="2"/>
+            <line x1="80" y1="25" x2="80" y2="75" stroke="#555" stroke-width="2"/>
+            <line x1="50" y1="75" x2="80" y2="75" stroke="#ff9900" stroke-width="3"/>
+            <line x1="50" y1="25" x2="50" y2="75" stroke="#ff9900" stroke-width="3" stroke-dasharray="4"/>
+            <text x="60" y="70" fill="#ffcc00" font-size="16" class="math-var">R</text>
+            <text x="40" y="55" fill="#ffcc00" font-size="16" class="math-var">h</text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти объем?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">ЦИЛИНДР</div>
+        <div class="card-body">
+          <div class="formula">
+            V = &pi; &middot; <span class="math-var">R</span><sup>2</sup> &middot; <span class="math-var">h</span>
+          </div>
+          <p class="description">Произведение площади основания (круга) на высоту цилиндра.</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">ЦИЛИНДР</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <ellipse cx="50" cy="25" rx="30" ry="10" stroke="#555" fill="none" stroke-width="2"/>
+            <path d="M 20 75 A 30 10 0 0 0 80 75" stroke="#ff9900" fill="none" stroke-width="3"/>
+            <path d="M 20 75 A 30 10 0 0 1 80 75" stroke="#ff9900" fill="none" stroke-dasharray="4" stroke-width="3"/>
+            <line x1="20" y1="25" x2="20" y2="75" stroke="#ff9900" stroke-width="3"/>
+            <line x1="80" y1="25" x2="80" y2="75" stroke="#ff9900" stroke-width="3"/>
+            <line x1="50" y1="75" x2="80" y2="75" stroke="#ffcc00" stroke-width="2"/>
+            <text x="60" y="70" fill="#ffcc00" font-size="16" class="math-var">R</text>
+            <text x="10" y="55" fill="#ffcc00" font-size="16" class="math-var">h</text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти площадь<br>боковой поверхности?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">ЦИЛИНДР</div>
+        <div class="card-body">
+          <div class="formula">
+            S<sub>бок</sub> = 2&pi; &middot; <span class="math-var">R</span> &middot; <span class="math-var">h</span>
+          </div>
+          <p class="description">Произведение длины окружности основания на высоту цилиндра.</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">ЦИЛИНДР</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <ellipse cx="50" cy="25" rx="30" ry="10" stroke="#ff9900" fill="rgba(255,102,0,0.1)" stroke-width="2"/>
+            <path d="M 20 75 A 30 10 0 0 0 80 75" stroke="#ff9900" fill="rgba(255,102,0,0.1)" stroke-width="2"/>
+            <path d="M 20 75 A 30 10 0 0 1 80 75" stroke="#ff9900" fill="rgba(255,102,0,0.1)" stroke-dasharray="4" stroke-width="2"/>
+            <line x1="20" y1="25" x2="20" y2="75" stroke="#ff9900" stroke-width="3"/>
+            <line x1="80" y1="25" x2="80" y2="75" stroke="#ff9900" stroke-width="3"/>
+            <line x1="50" y1="75" x2="80" y2="75" stroke="#ffcc00" stroke-width="2"/>
+            <text x="60" y="70" fill="#ffcc00" font-size="16" class="math-var">R</text>
+            <text x="10" y="55" fill="#ffcc00" font-size="16" class="math-var">h</text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти площадь<br>полной поверхности?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">ЦИЛИНДР</div>
+        <div class="card-body">
+          <div class="formula">
+            S<sub>полн</sub> = 2&pi;<span class="math-var">R</span>(<span class="math-var">h</span> + <span class="math-var">R</span>)
+          </div>
+          <p class="description">Сумма площади боковой поверхности и площадей двух оснований.</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">КОНУС</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <path d="M 20 75 A 30 10 0 0 0 80 75" stroke="#555" fill="rgba(255,102,0,0.2)" stroke-width="2"/>
+            <path d="M 20 75 A 30 10 0 0 1 80 75" stroke="#555" fill="rgba(255,102,0,0.2)" stroke-dasharray="3"/>
+            <line x1="20" y1="75" x2="50" y2="15" stroke="#555" stroke-width="2"/>
+            <line x1="80" y1="75" x2="50" y2="15" stroke="#555" stroke-width="2"/>
+            <line x1="50" y1="75" x2="80" y2="75" stroke="#ff9900" stroke-width="3"/>
+            <line x1="50" y1="15" x2="50" y2="75" stroke="#ff9900" stroke-width="3" stroke-dasharray="4"/>
+            <text x="60" y="70" fill="#ffcc00" font-size="16" class="math-var">R</text>
+            <text x="40" y="55" fill="#ffcc00" font-size="16" class="math-var">h</text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти объем?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">КОНУС</div>
+        <div class="card-body">
+          <div class="formula">
+            V = <div class="fraction"><span class="numerator">1</span><span class="denominator">3</span></div> &middot; &pi; &middot; <span class="math-var">R</span><sup>2</sup> &middot; <span class="math-var">h</span>
+          </div>
+          <p class="description">Треть произведения площади основания на высоту конуса.</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">КОНУС</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <path d="M 20 75 A 30 10 0 0 0 80 75" stroke="#ff9900" fill="none" stroke-width="3"/>
+            <path d="M 20 75 A 30 10 0 0 1 80 75" stroke="#ff9900" fill="none" stroke-dasharray="4" stroke-width="3"/>
+            <line x1="20" y1="75" x2="50" y2="15" stroke="#ff9900" stroke-width="3"/>
+            <line x1="80" y1="75" x2="50" y2="15" stroke="#ff9900" stroke-width="3"/>
+            <line x1="50" y1="75" x2="80" y2="75" stroke="#ffcc00" stroke-width="2"/>
+            <text x="60" y="70" fill="#ffcc00" font-size="16" class="math-var">R</text>
+            <text x="75" y="45" fill="#ffcc00" font-size="16" class="math-var">l</text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти площадь<br>боковой поверхности?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">КОНУС</div>
+        <div class="card-body">
+          <div class="formula">
+            S<sub>бок</sub> = &pi; &middot; <span class="math-var">R</span> &middot; <span class="math-var">l</span>
+          </div>
+          <p class="description">Произведение числа &pi;, радиуса основания и образующей (<span class="math-var">l</span>).</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">ШАР</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <circle cx="50" cy="50" r="35" stroke="#555" fill="none" stroke-width="2"/>
+            <path d="M 15 50 A 35 12 0 0 0 85 50" stroke="#555" fill="none" stroke-width="2"/>
+            <path d="M 15 50 A 35 12 0 0 1 85 50" stroke="#555" fill="none" stroke-dasharray="3"/>
+            <circle cx="50" cy="50" r="3" fill="#ff9900"/>
+            <line x1="50" y1="50" x2="85" y2="50" stroke="#ff9900" stroke-width="3"/>
+            <text x="65" y="45" fill="#ffcc00" font-size="16" class="math-var">R</text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти объем?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">ШАР</div>
+        <div class="card-body">
+          <div class="formula">
+            V = <div class="fraction"><span class="numerator">4</span><span class="denominator">3</span></div> &middot; &pi; &middot; <span class="math-var">R</span><sup>3</sup>
+          </div>
+          <p class="description">Четыре третьих произведения числа &pi; на куб радиуса.</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" onclick="this.classList.toggle('flipped')">
+    <div class="flashcard">
+      <div class="front">
+        <div class="card-header">СФЕРА</div>
+        <div class="svg-container">
+          <svg viewBox="0 0 100 100" width="120" height="120">
+            <circle cx="50" cy="50" r="35" stroke="#ff9900" fill="none" stroke-width="3"/>
+            <path d="M 15 50 A 35 12 0 0 0 85 50" stroke="#ff9900" fill="none" stroke-width="2"/>
+            <path d="M 15 50 A 35 12 0 0 1 85 50" stroke="#ff9900" fill="none" stroke-dasharray="4" stroke-width="2"/>
+            <circle cx="50" cy="50" r="3" fill="#ffcc00"/>
+            <line x1="50" y1="50" x2="85" y2="50" stroke="#ffcc00" stroke-width="2"/>
+            <text x="65" y="45" fill="#ffcc00" font-size="16" class="math-var">R</text>
+          </svg>
+        </div>
+        <div class="question-text">Как найти площадь<br>поверхности?</div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+      <div class="back">
+        <div class="card-header">СФЕРА</div>
+        <div class="card-body">
+          <div class="formula">
+            S = 4&pi; &middot; <span class="math-var">R</span><sup>2</sup>
+          </div>
+          <p class="description">Четыре произведения числа &pi; на квадрат радиуса.</p>
+        </div>
+        <div class="card-footer">Шкатулка математических интерактивов</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
